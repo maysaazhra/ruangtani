@@ -197,3 +197,42 @@ Dengan keanggotaan 148 orang (116 laki-laki, 32 perempuan), kelompok ini menjadi
     { jabatan: 'Seksi Informasi & IT / Humas', nama: 'Pak Sutrimo', periode: '2015 - Sekarang', peran: 'Sistem Informasi Digital RuangTani' }
   ]
 };
+
+export const INITIAL_BLOKS = [
+  {
+    id: 'krikil',
+    nama: 'Blok Krikil',
+    gambar: '/peta/Krikil.jpg',
+    luas: '7.20 Ha',
+    ketua: 'Pak Suwarman',
+    deskripsi: 'Hamparan sawah irigasi teknis dari Bendung Krikil. Terdapat 20+ petak lahan organik dan konvensional.',
+    petakOrganik: ['KR-03', 'KR-11', 'KR-12', 'KR-22', 'KR-23', 'KR-25', 'KR-29']
+  },
+  {
+    id: 'jembangan',
+    nama: 'Blok Jembangan',
+    gambar: '/peta/Jembangan.jpg',
+    luas: '3.03 Ha',
+    ketua: 'Pak Taslim Miharjo',
+    deskripsi: 'Lahan sawah dengan irigasi dari Sungai Dawuhan. Memiliki petak organik unggulan.',
+    petakOrganik: ['JB-10', 'JB-18']
+  },
+  {
+    id: 'wungu',
+    nama: 'Blok Wungu',
+    gambar: '/peta/Wungu.jpg',
+    luas: '2.87 Ha',
+    ketua: 'Pak Sumarjo',
+    deskripsi: 'Lahan dengan irigasi teratur dan bak filter air. Berbatasan langsung dengan Desa Kalisube.',
+    petakOrganik: ['WG-01', 'WG-04', 'WG-05', 'WG-06']
+  },
+  {
+    id: 'blimbing',
+    nama: 'Blok Blimbing',
+    gambar: '/peta/Blimbing.jpg',
+    luas: '1.74 Ha',
+    ketua: 'Pak Yatiman',
+    deskripsi: 'Terletak di perbukitan. Sumber air langsung dari mata air gunung melalui selang sejauh 70m.',
+    petakOrganik: ['BL-02', 'BL-04']
+  }
+];

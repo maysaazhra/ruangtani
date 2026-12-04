@@ -5,7 +5,8 @@ import {
   INITIAL_FARMERS,
   INITIAL_HARVESTS,
   INITIAL_SALES,
-  DESA_DAWUHAN_INFO
+  DESA_DAWUHAN_INFO,
+  INITIAL_BLOKS
 } from '../data/dummyData';
 import { getMasaTanamFromDate } from '../utils/formatters';
 
@@ -41,6 +42,11 @@ export const AppProvider = ({ children }) => {
   const [farmers, setFarmers] = useState(() => {
     const saved = localStorage.getItem('ruangtani_farmers');
     return saved ? JSON.parse(saved) : INITIAL_FARMERS;
+  });
+
+  const [bloks, setBloks] = useState(() => {
+    const saved = localStorage.getItem('ruangtani_bloks');
+    return saved ? JSON.parse(saved) : INITIAL_BLOKS;
   });
 
   // Selected filter period
@@ -91,6 +97,10 @@ export const AppProvider = ({ children }) => {
   useEffect(() => {
     localStorage.setItem('ruangtani_farmers', JSON.stringify(farmers));
   }, [farmers]);
+
+  useEffect(() => {
+    localStorage.setItem('ruangtani_bloks', JSON.stringify(bloks));
+  }, [bloks]);
 
   // Auth Handlers
   const login = (username, password) => {
@@ -257,14 +267,43 @@ export const AppProvider = ({ children }) => {
     showToast('Catatan penjualan berhasil dihapus', 'info');
   };
 
+  // Add Blok Hamparan
+  const addBlok = (blokData) => {
+    const newBlok = {
+      id: `blok-${Date.now()}`,
+      nama: blokData.nama,
+      ketua: blokData.ketua,
+      luas: blokData.luas,
+      deskripsi: blokData.deskripsi || '',
+      gambar: blokData.gambar || '/peta/Krikil.jpg',
+      petakOrganik: Array.isArray(blokData.petakOrganik) ? blokData.petakOrganik : []
+    };
+    setBloks(prev => [...prev, newBlok]);
+    showToast(`Blok "${newBlok.nama}" berhasil ditambahkan!`, 'success');
+  };
+
+  // Update Blok Hamparan
+  const updateBlok = (id, updatedData) => {
+    setBloks(prev => prev.map(item => (item.id === id ? { ...item, ...updatedData } : item)));
+    showToast(`Data blok "${updatedData.nama || ''}" berhasil diperbarui!`, 'success');
+  };
+
+  // Delete Blok Hamparan
+  const deleteBlok = (id) => {
+    setBloks(prev => prev.filter(item => item.id !== id));
+    showToast('Blok hamparan berhasil dihapus', 'info');
+  };
+
   // Reset to Default Data
   const resetToDefault = () => {
     setHarvests(INITIAL_HARVESTS);
     setSales(INITIAL_SALES);
     setFarmers(INITIAL_FARMERS);
+    setBloks(INITIAL_BLOKS);
     localStorage.removeItem('ruangtani_harvests');
     localStorage.removeItem('ruangtani_sales');
     localStorage.removeItem('ruangtani_farmers');
+    localStorage.removeItem('ruangtani_bloks');
     showToast('Semua data berhasil di-reset kembali ke data default resmi Dawuhan', 'info');
   };
 
@@ -362,6 +401,7 @@ export const AppProvider = ({ children }) => {
         harvests,
         sales,
         farmers,
+        bloks,
         products: reactiveProducts,
         currentStocks,
         desaInfo: DESA_DAWUHAN_INFO,
@@ -374,6 +414,9 @@ export const AppProvider = ({ children }) => {
         deleteHarvest,
         addSale,
         deleteSale,
+        addBlok,
+        updateBlok,
+        deleteBlok,
         resetToDefault,
         getSummaryForPeriod,
         todayStats

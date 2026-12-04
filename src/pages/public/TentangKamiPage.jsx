@@ -3,49 +3,9 @@ import { useApp } from '../../context/AppContext';
 import { MapPin, Leaf, Info, X, Sprout, CheckCircle2, User, Maximize, Compass } from 'lucide-react';
 
 export const TentangKamiPage = () => {
-  const { desaInfo } = useApp();
+  const { desaInfo, bloks } = useApp();
   
   const [selectedBlok, setSelectedBlok] = useState(null);
-
-  // DATA BLOK (Hanya 4 Blok, Serang & Margono dihapus)
-  const dataBlok = [
-    {
-      id: 'krikil',
-      nama: 'Blok Krikil',
-      gambar: '/peta/Krikil.jpg',
-      luas: '7.20 Ha',
-      ketua: 'Pak Suwarman',
-      deskripsi: 'Hamparan sawah irigasi teknis dari Bendung Krikil. Terdapat 20+ petak lahan organik dan konvensional.',
-      petakOrganik: ['KR-03', 'KR-11', 'KR-12', 'KR-22', 'KR-23', 'KR-25', 'KR-29']
-    },
-    {
-      id: 'jembangan',
-      nama: 'Blok Jembangan',
-      gambar: '/peta/Jembangan.jpg',
-      luas: '3.03 Ha',
-      ketua: 'Pak Taslim Miharjo',
-      deskripsi: 'Lahan sawah dengan irigasi dari Sungai Dawuhan. Memiliki petak organik unggulan.',
-      petakOrganik: ['JB-10', 'JB-18']
-    },
-    {
-      id: 'wungu',
-      nama: 'Blok Wungu',
-      gambar: '/peta/Wungu.jpg',
-      luas: '2.87 Ha',
-      ketua: 'Pak Sumarjo',
-      deskripsi: 'Lahan dengan irigasi teratur dan bak filter air. Berbatasan langsung dengan Desa Kalisube.',
-      petakOrganik: ['WG-01', 'WG-04', 'WG-05', 'WG-06']
-    },
-    {
-      id: 'blimbing',
-      nama: 'Blok Blimbing',
-      gambar: '/peta/Blimbing.jpg',
-      luas: '1.74 Ha',
-      ketua: 'Pak Yatiman',
-      deskripsi: 'Terletak di perbukitan. Sumber air langsung dari mata air gunung melalui selang sejauh 70m.',
-      petakOrganik: ['BL-02', 'BL-04']
-    }
-  ];
 
   return (
     // Menggunakan py-12 agar tidak terlalu menjorok ke bawah
@@ -97,7 +57,7 @@ export const TentangKamiPage = () => {
 
         {/* Grid Peta (Langsung 4 Kolom sejajar tanpa card pembungkus besar) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {dataBlok.map((blok) => (
+          {(bloks || []).map((blok) => (
             <div 
               key={blok.id}
               onClick={() => setSelectedBlok(blok)}
@@ -105,13 +65,16 @@ export const TentangKamiPage = () => {
             >
               <div className="h-40 overflow-hidden bg-gray-50 relative">
                 <img 
-                  src={blok.gambar} 
-                  alt={blok.nama} 
+                  src={blok.gambar || '/peta/Krikil.jpg'} 
+                  alt={blok.nama}
+                  onError={(e) => {
+                    e.currentTarget.src = '/peta/Krikil.jpg';
+                  }}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute top-2 right-2 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-md text-[10px] font-bold text-[#1c4234] shadow-sm flex items-center gap-1">
                   <Leaf className="w-3 h-3 text-green-600" />
-                  {blok.petakOrganik.length} Petak
+                  {(blok.petakOrganik || []).length} Petak
                 </div>
               </div>
               <div className="p-4 text-center flex-grow flex flex-col justify-between">
@@ -152,7 +115,14 @@ export const TentangKamiPage = () => {
               
               <div className="md:w-3/5 space-y-4">
                 <div className="rounded-xl overflow-hidden border border-gray-200 bg-gray-50">
-                  <img src={selectedBlok.gambar} alt="Peta" className="w-full h-auto object-contain" />
+                  <img
+                    src={selectedBlok.gambar || '/peta/Krikil.jpg'}
+                    alt="Peta"
+                    onError={(e) => {
+                      e.currentTarget.src = '/peta/Krikil.jpg';
+                    }}
+                    className="w-full h-auto object-contain"
+                  />
                 </div>
                 <div className="bg-blue-50 text-blue-800 p-4 rounded-xl text-sm flex items-start gap-3">
                   <Info className="w-5 h-5 shrink-0 mt-0.5" />
@@ -178,7 +148,7 @@ export const TentangKamiPage = () => {
                   </p>
                   
                   <div className="flex flex-wrap gap-2">
-                    {selectedBlok.petakOrganik.length > 0 ? (
+                    {(selectedBlok.petakOrganik || []).length > 0 ? (
                       selectedBlok.petakOrganik.map((petak) => (
                         <span key={petak} className="px-3 py-1.5 bg-white text-green-700 font-bold text-sm rounded-lg border border-green-200 shadow-sm flex items-center gap-1">
                           <CheckCircle2 className="w-3 h-3" /> {petak}

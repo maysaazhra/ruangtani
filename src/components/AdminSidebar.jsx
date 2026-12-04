@@ -12,7 +12,8 @@ import {
   X,
   UserCheck,
   ChevronRight,
-  BarChart3
+  BarChart3,
+  Map
 } from 'lucide-react';
 
 export const AdminSidebar = () => {
@@ -25,6 +26,7 @@ export const AdminSidebar = () => {
     { id: 'admin-input-panen', label: 'Input Panen', icon: PlusCircle, badge: 'Cepat' },
     { id: 'admin-riwayat', label: 'Riwayat Panen', icon: History, badge: null },
     { id: 'admin-stok', label: 'Stok Gabah', icon: Boxes, badge: null },
+    { id: 'admin-kelola-blok', label: 'Kelola Blok', icon: Map, badge: null },
     { id: 'admin-laporan', label: 'Laporan & Ekspor', icon: FileSpreadsheet, badge: null },
     { id: 'admin-analytics', label: 'Analitik & Laporan', icon: BarChart3, badge: null }
   ];

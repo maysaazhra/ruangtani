@@ -4,7 +4,7 @@ import {
     LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, Legend, ResponsiveContainer,
     BarChart, Bar
 } from 'recharts';
-import { TrendingUp, FileDown, AlertTriangle } from 'lucide-react';
+import { TrendingUp, FileDown, AlertTriangle, Info, Lightbulb } from 'lucide-react';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 
@@ -144,6 +144,29 @@ export const AdminAnalyticsPage = () => {
                         </LineChart>
                     </ResponsiveContainer>
                 </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+                    <div className="bg-blue-50 border border-blue-200 p-4 rounded-lg flex items-start gap-3">
+                        <Info className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
+                        <div>
+                            <h3 className="font-bold text-blue-900 text-sm mb-1.5">📌 Penjelasan Grafik</h3>
+                            <p className="text-sm text-blue-800 leading-relaxed">
+                                Grafik ini menampilkan perbandingan antara hasil panen aktual (garis solid) dari tahun 2020 hingga 2024, dengan hasil prediksi panen (garis kuning putus-putus) untuk 2 musim ke depan (2024-MT2 hingga 2025-MT1). Prediksi dibuat menggunakan model Holt-Winters yang mempertimbangkan pola musiman dan tren historis.
+                            </p>
+                        </div>
+                    </div>
+                    <div className="bg-green-50 border border-green-200 p-4 rounded-lg flex items-start gap-3">
+                        <Lightbulb className="w-5 h-5 text-green-600 shrink-0 mt-0.5" />
+                        <div>
+                            <h3 className="font-bold text-green-900 text-sm mb-1.5">💡 Kesimpulan &amp; Insight</h3>
+                            <ul className="text-sm text-green-800 space-y-1.5 list-disc pl-4 leading-relaxed">
+                                <li>Terlihat adanya penurunan signifikan pada MT1 2023 (titik terendah ±11.800 kg), namun berhasil pulih kembali pada MT2 2023 dan terus meningkat hingga MT1 2024.</li>
+                                <li>Model memprediksi tren positif yang stabil pada 2024-MT2 hingga 2025-MT1 (berkisar di angka ±14.500 kg).</li>
+                                <li><strong>Rekomendasi:</strong> Stok lumbung sebaiknya disiapkan untuk mengantisipasi kenaikan hasil panen di musim mendatang, serta dilakukan evaluasi penyebab penurunan ekstrem di MT1 2023 agar tidak terulang.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
@@ -160,6 +183,29 @@ export const AdminAnalyticsPage = () => {
                             <Bar dataKey="skor" name="Skor Risiko (0-1)" fill="#e11d48" radius={[0, 6, 6, 0]} barSize={30} />
                         </BarChart>
                     </ResponsiveContainer>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+                    <div className="bg-yellow-50 border border-yellow-200 p-4 rounded-lg flex items-start gap-3">
+                        <Info className="w-5 h-5 text-yellow-600 shrink-0 mt-0.5" />
+                        <div>
+                            <h3 className="font-bold text-yellow-900 text-sm mb-1.5">📌 Penjelasan Grafik</h3>
+                            <p className="text-sm text-yellow-800 leading-relaxed">
+                                Grafik ini menampilkan 5 petani dengan skor risiko tertinggi berdasarkan analisis model Machine Learning. Skala skor berkisar antara 0 (risiko sangat rendah) hingga 1 (risiko sangat tinggi). Skor ini dihitung berdasarkan berbagai faktor, seperti kondisi lahan, pola cuaca, riwayat panen, dan jadwal pemeliharaan.
+                            </p>
+                        </div>
+                    </div>
+                    <div className="bg-red-50 border border-red-200 p-4 rounded-lg flex items-start gap-3">
+                        <AlertTriangle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
+                        <div>
+                            <h3 className="font-bold text-red-900 text-sm mb-1.5">💡 Kesimpulan &amp; Tindakan</h3>
+                            <ul className="text-sm text-red-800 space-y-1.5 list-disc pl-4 leading-relaxed">
+                                <li>Yatiman (skor ±0.82) dan Slamet (skor ±0.65) menjadi dua petani dengan risiko tertinggi dan memerlukan perhatian khusus.</li>
+                                <li>Risiko ini bukan berarti pasti gagal panen, melainkan peringatan dini (early warning) agar admin dapat melakukan tindakan preventif.</li>
+                                <li><strong>Rekomendasi Tindakan:</strong> Segera jadwalkan kunjungan lapangan atau hubungi petani terkait untuk memverifikasi kondisi lahan dan memberikan pendampingan (misalnya bantuan irigasi atau pupuk tambahan).</li>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

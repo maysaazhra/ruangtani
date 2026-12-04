@@ -20,6 +20,7 @@ import { StokPage } from './pages/admin/StokPage';
 import { LaporanPage } from './pages/admin/LaporanPage';
 // IMPORT HALAMAN BARU UNTUK SAINS DATA
 import { AdminAnalyticsPage } from './pages/admin/AdminAnalyticsPage';
+import { KelolaBlokPage } from './pages/admin/KelolaBlokPage';
 
 const AppContent = () => {
   const { currentView, isAdmin } = useApp();
@@ -48,6 +49,7 @@ const AppContent = () => {
             {currentView === 'admin-input-panen' && <InputPanenPage />}
             {currentView === 'admin-riwayat' && <RiwayatPanenPage />}
             {currentView === 'admin-stok' && <StokPage />}
+            {currentView === 'admin-kelola-blok' && <KelolaBlokPage />}
             {currentView === 'admin-laporan' && <LaporanPage />}
 
             {/* RUTE HALAMAN SAINS DATA BARU */}
