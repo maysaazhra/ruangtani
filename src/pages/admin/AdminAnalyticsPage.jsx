@@ -5,11 +5,13 @@ import {
     BarChart, Bar
 } from 'recharts';
 import { TrendingUp, FileDown, AlertTriangle, Info, Lightbulb } from 'lucide-react';
-import jsPDF from 'jspdf';
-import autoTable from 'jspdf-autotable';
+
+// === TRIK IMPORT VITE YANG PALING STABIL ===
+import * as jspdfModule from 'jspdf';
+import 'jspdf-autotable'; 
 
 export const AdminAnalyticsPage = () => {
-    const { desaInfo, harvests } = useApp();
+    const { desaInfo } = useApp(); // harvests tidak dipakai lagi di PDF, tapi biarkan jika butuh di tempat lain
     
     const [forecastData, setForecastData] = useState({ riwayat: [], forecast: [], evaluasi: {} });
     const [risikoData, setRisikoData] = useState({ petani: [] });
@@ -59,52 +61,102 @@ export const AdminAnalyticsPage = () => {
         return Math.round(((base - hw) / base) * 100);
     };
 
+    // ==========================================
+    // FUNGSI EXPORT PDF (KHUSUS LAPORAN SAINS DATA)
+    // ==========================================
     const handleExportPDF = () => {
-        const doc = new jsPDF();
-        doc.setFontSize(16);
-        doc.setFont("helvetica", "bold");
-        doc.text("KELOMPOK TANI MARSUDI AMONG TANI", 105, 20, { align: "center" });
-        doc.setFontSize(10);
-        doc.setFont("helvetica", "normal");
-        doc.text(desaInfo?.alamatSekretariat || "Desa Dawuhan, Banyumas", 105, 27, { align: "center", maxWidth: 180 });
-        doc.setLineWidth(1);
-        doc.line(15, 32, 195, 32);
-        doc.setFontSize(14);
-        doc.setFont("helvetica", "bold");
-        doc.text("LAPORAN REKAPITULASI DATA PANEN", 105, 42, { align: "center" });
-        const tableData = (harvests || []).map((item, index) => [
-            index + 1, item.tanggal, item.petaniNama, item.komoditas, item.pengelolaan, `${item.jumlahKg} kg`
-        ]);
-        autoTable(doc, {
-            startY: 50,
-            head: [['No', 'Tanggal', 'Nama Petani', 'Komoditas', 'Pengelolaan', 'Jumlah']],
-            body: tableData,
-            theme: 'grid',
-            headStyles: { fillColor: [28, 66, 52], textColor: [255, 255, 255] },
-            styles: { fontSize: 9, cellPadding: 3 },
-        });
-        const finalY = doc.lastAutoTable.finalY || 50;
-        doc.setFontSize(10);
-        doc.text(`Banyumas, ${new Date().toLocaleDateString('id-ID')}`, 140, finalY + 20);
-        doc.text(`Admin Lumbung`, 140, finalY + 30);
-        doc.text(`( ......................... )`, 140, finalY + 55);
-        doc.save(`Laporan_Rekap_Panen_Admin.pdf`);
+        try {
+            const jsPDF = jspdfModule.jsPDF || jspdfModule.default;
+            if (!jsPDF) return alert("Library PDF tidak ditemukan.");
+
+            const doc = new jsPDF();
+
+            // 1. Kop Surat
+            doc.setFontSize(16);
+            doc.setFont("helvetica", "bold");
+            doc.text("KELOMPOK TANI MARSUDI AMONG TANI", 105, 20, { align: "center" });
+            
+            doc.setFontSize(10);
+            doc.setFont("helvetica", "normal");
+            doc.text(desaInfo?.alamatSekretariat || "Desa Dawuhan, Banyumas", 105, 27, { align: "center", maxWidth: 180 });
+            doc.setLineWidth(1);
+            doc.line(15, 32, 195, 32);
+
+            // 2. Judul Laporan
+            doc.setFontSize(14);
+            doc.setFont("helvetica", "bold");
+            doc.text("LAPORAN ANALITIK SAINS DATA", 105, 42, { align: "center" });
+
+            // 3. Ringkasan Eksekutif
+            doc.setFontSize(11);
+            doc.setFont("helvetica", "bold");
+            doc.text("1. Ringkasan Performa Model", 15, 55);
+            doc.setFontSize(10);
+            doc.setFont("helvetica", "normal");
+            
+            const teksModel = `Model peramalan yang digunakan: ${forecastData.evaluasi?.model || 'Holt-Winters'}.\nAkurasi model ini adalah ${hitungAkurasi()}% lebih baik dibandingkan metode konvensional. Sistem juga mendeteksi ${(risikoData.petani || []).filter(p => p.rata_skor_risiko > 0.5).length} petani dengan risiko tinggi.`;
+            
+            const splitTextModel = doc.splitTextToSize(teksModel, 180);
+            doc.text(splitTextModel, 15, 62);
+
+            // 4. Tabel Pantauan Risiko Petani
+            doc.setFontSize(11);
+            doc.setFont("helvetica", "bold");
+            doc.text("2. Daftar Pantauan Risiko Petani", 15, 78);
+
+            // Ambil top 5 petani berisiko dari state risikoData
+            const tabelRisiko = (risikoData.petani || []).slice(0, 5).map((p, index) => [
+                index + 1,
+                p.nama,
+                Number(p.rata_skor_risiko).toFixed(3),
+                p.rata_skor_risiko > 0.5 ? 'Tinggi (Butuh Pendampingan)' : 'Sedang'
+            ]);
+
+            doc.autoTable({
+                startY: 83,
+                head: [['No', 'Nama Petani', 'Skor Risiko (0-1)', 'Status']],
+                body: tabelRisiko.length > 0 ? tabelRisiko : [['-', 'Belum ada data', '-', '-']],
+                theme: 'grid',
+                headStyles: { fillColor: [28, 66, 52], textColor: [255, 255, 255] },
+                styles: { fontSize: 10, cellPadding: 4 },
+            });
+
+            // 5. Tanda Tangan
+            const finalY = doc.lastAutoTable ? doc.lastAutoTable.finalY : 83;
+            doc.setFontSize(10);
+            doc.setFont("helvetica", "normal");
+            doc.text(`Banyumas, ${new Date().toLocaleDateString('id-ID')}`, 140, finalY + 20);
+            doc.text(`Admin Lumbung`, 140, finalY + 30);
+            doc.text(`( ......................... )`, 140, finalY + 55);
+
+            // 6. Simpan File
+            doc.save(`Laporan_Analitik_SainsData.pdf`);
+            
+        } catch (error) {
+            console.error("Detail Error PDF:", error);
+            alert(`Gagal membuat PDF: ${error.message}. Cek Console (F12).`);
+        }
     };
 
     if (loading) return <div className="p-6 text-center text-gray-500">Memuat data sains data...</div>;
 
     return (
         <div className="space-y-6 font-manrope pb-12">
+            {/* Header Halaman */}
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
                 <div>
                     <h1 className="text-2xl font-poppins font-bold text-[#1c4234]">Analitik & Laporan</h1>
                     <p className="text-sm text-gray-500">Dapur pengambilan keputusan berbasis data (Sains Data).</p>
                 </div>
-                <button onClick={handleExportPDF} className="bg-[#1c4234] hover:bg-[#0a1f14] text-white px-5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition-colors cursor-pointer shadow-md">
+                <button 
+                    onClick={handleExportPDF} 
+                    className="bg-[#1c4234] hover:bg-[#0a1f14] text-white px-5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition-colors cursor-pointer shadow-md"
+                >
                     <FileDown className="w-4 h-4" /> Unduh Laporan (PDF)
                 </button>
             </div>
 
+            {/* Insight Otomatis Atas */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="bg-[#f0fdf4] border border-green-200 p-5 rounded-2xl flex items-start gap-4">
                     <div className="p-3 bg-green-100 text-green-700 rounded-xl shrink-0"><TrendingUp className="w-6 h-6" /></div>
@@ -126,6 +178,7 @@ export const AdminAnalyticsPage = () => {
                 </div>
             </div>
 
+            {/* Grafik 1: Tren Historis */}
             <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
                 <div className="mb-6">
                     <h2 className="font-poppins font-bold text-lg text-[#1c4234]">Tren Historis & Prediksi Panen (Sains Data)</h2>
@@ -169,6 +222,7 @@ export const AdminAnalyticsPage = () => {
                 </div>
             </div>
 
+            {/* Grafik 2: Top 5 Petani Berisiko */}
             <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
                 <div className="mb-6">
                     <h2 className="font-poppins font-bold text-lg text-[#1c4234]">Top 5 Petani Berisiko (Machine Learning)</h2>
