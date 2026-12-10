@@ -1,0 +1,58 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About Us",
+    "program": "Program",
+    "catalog": "Product Catalog",
+    "login": "Admin Login"
+  },
+  "hero": {
+    "badge": "Integrated Agricultural Information System • Dawuhan Village",
+    "title1": "Farmers Group",
+    "title2": "Marsudi Among Tani",
+    "subtitle": "Platform for transparency of harvest yields, monitoring village food barn stocks, and distribution of quality grain directly from local farmers fostered by the Marsudi Among Tani Farmers Group, Dawuhan Village.",
+    "btnCatalog": "Grain & Rice Catalog",
+    "btnProgram": "Monthly Harvest Recap",
+    "location": "Banyumas District, Banyumas Regency",
+    "cardTitle": "Rice & Palawija Barn",
+    "cardDesc": "Fertile farmland with technical irrigation management. Produces high-quality dry milled grain for farmers' welfare.",
+    "stats": {
+      "stock": "Barn Stock",
+      "farmers": "Registered Farmers",
+      "land": "Fostered Land Area"
+    }
+  },
+  "products": {
+    "title": "Featured Products",
+    "subtitle": "The best harvest from the Dawuhan farmers group's land.",
+    "viewAll": "View All",
+    "startFrom": "Start from"
+  },
+  "about": {
+    "title": "About Dawuhan Village & Marsudi Among Tani",
+    "subtitle": "Dedication of local farmers in cultivating irrigated rice fields in Dawuhan Village, Banyumas District through the integrated digital system RuangTani.",
+    "history": "Origin of the Name Dawuhan & Local Wisdom",
+    "mapTitle": "Agricultural Land Blocks",
+    "mapSubtitle": "Click on a block map below to see details of the block leader and organic land plots."
+  },
+  "program": {
+    "title": "Program: Harvest & Sales",
+    "subtitle": "Periodic reports on grain & palawija harvests, cultivation status (Organic, Conversion, Non-Organic), and 3 cropping cycles of the farmers' group barn.",
+    "selectPeriod": "Select Period",
+    "totalHarvest": "Total Harvest",
+    "totalDistributed": "Total Distributed",
+    "finalStock": "Final Barn Stock",
+    "activeFarmers": "Active Farmers",
+    "tableTitle": "Harvest Transaction Details",
+    "downloadPdf": "Download Report (PDF)",
+    "noData": "No harvest data for this period."
+  },
+  "catalog": {
+    "title": "Village Barn Product Catalog",
+    "subtitle": "Quality agricultural products directly from the land of Marsudi Among Tani Farmers Group, Dawuhan Village. Easy ordering via WhatsApp.",
+    "price": "Barn Unit Price",
+    "stock": "Stock",
+    "packaging": "Packaging Options",
+    "orderVia": "Order via WhatsApp"
+  }
+}

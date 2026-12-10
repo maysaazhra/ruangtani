@@ -1,6 +1,6 @@
 import React from 'react';
 import { AppProvider, useApp } from './context/AppContext';
-import { Navbar } from './components/Navbar';
+import { Header } from './components/Header'; // <-- DIUBAH DARI Navbar KE Header
 import { Footer } from './components/Footer';
 import { AdminSidebar } from './components/AdminSidebar';
 import { Toast } from './components/Toast';
@@ -19,7 +19,6 @@ import { InputPanenPage } from './pages/admin/InputPanenPage';
 import { RiwayatPanenPage } from './pages/admin/RiwayatPanenPage';
 import { StokPage } from './pages/admin/StokPage';
 import { LaporanPage } from './pages/admin/LaporanPage';
-// IMPORT HALAMAN BARU UNTUK SAINS DATA
 import { AdminAnalyticsPage } from './pages/admin/AdminAnalyticsPage';
 import { KelolaBlokPage } from './pages/admin/KelolaBlokPage';
 import { KelolaProdukPage } from './pages/admin/KelolaProdukPage';
@@ -40,7 +39,7 @@ const AppContent = () => {
   // 2. Admin Mode Layout
   if (isAdmin && currentView.startsWith('admin-')) {
     return (
-      <div className="min-h-screen bg-[#f4f7f4] flex flex-col lg:flex-row">
+      <div className="min-h-screen bg-[#f4f7f4] dark:bg-gray-900 flex flex-col lg:flex-row transition-colors duration-300">
         {/* Admin Sidebar */}
         <AdminSidebar />
 
@@ -54,10 +53,7 @@ const AppContent = () => {
             {currentView === 'admin-kelola-produk' && <KelolaProdukPage />}
             {currentView === 'admin-kelola-blok' && <KelolaBlokPage />}
             {currentView === 'admin-laporan' && <LaporanPage />}
-
-            {/* RUTE HALAMAN SAINS DATA BARU */}
             {currentView === 'admin-analytics' && <AdminAnalyticsPage />}
-
           </main>
         </div>
 
@@ -69,9 +65,9 @@ const AppContent = () => {
 
   // 3. Public Mode Layout (Consistent Navbar, Main Content, Footer)
   return (
-    <div className="min-h-screen bg-[#f8faf8] flex flex-col justify-between">
+    <div className="min-h-screen bg-[#f8faf8] dark:bg-gray-900 flex flex-col justify-between transition-colors duration-300">
       <div>
-        <Navbar />
+        <Header /> {/* <-- DIUBAH DARI <Navbar /> KE <Header /> */}
         <main className="min-h-[calc(100vh-250px)]">
           {currentView === 'home' && <HomePage />}
           {(currentView === 'tentang-desa' || currentView === 'sejarah-kelompok') && <TentangKamiPage />}

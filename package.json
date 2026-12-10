@@ -12,11 +12,13 @@
   "dependencies": {
     "canvas-confetti": "^1.9.3",
     "date-fns": "^4.1.0",
+    "i18next": "^27.2.11",
     "jspdf": "^2.5.2",
     "jspdf-autotable": "^3.8.4",
     "lucide-react": "^0.468.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-i18next": "^18.0.3",
     "recharts": "^2.15.0",
     "xlsx": "^0.18.5"
   },

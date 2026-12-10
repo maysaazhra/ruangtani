@@ -1,0 +1,58 @@
+{
+  "nav": {
+    "home": "Beranda",
+    "about": "Tentang Kami",
+    "program": "Program",
+    "catalog": "Katalog Produk",
+    "login": "Login Admin"
+  },
+  "hero": {
+    "badge": "Sistem Informasi Pertanian Terpadu • Desa Dawuhan",
+    "title1": "Kelompok Tani",
+    "title2": "Marsudi Among Tani",
+    "subtitle": "Platform transparansi hasil panen, pemantauan stok lumbung pangan desa, dan distribusi gabah berkualitas langsung dari petani lokal binaan Kelompok Tani Marsudi Among Tani Desa Dawuhan.",
+    "btnCatalog": "Katalog Gabah & Beras",
+    "btnProgram": "Rekap Panen Bulanan",
+    "location": "Kec. Banyumas, Kab. Banyumas",
+    "cardTitle": "Lumbung Beras & Palawija",
+    "cardDesc": "Persawahan subur dengan tata kelola irigasi teknis. Menghasilkan gabah kualitas kering giling bernas untuk kesejahteraan petani.",
+    "stats": {
+      "stock": "Stok Lumbung",
+      "farmers": "Petani Terdaftar",
+      "land": "Luas Lahan Binaan"
+    }
+  },
+  "products": {
+    "title": "Produk Unggulan",
+    "subtitle": "Hasil panen terbaik dari lahan kelompok tani Dawuhan.",
+    "viewAll": "Lihat Semua",
+    "startFrom": "Mulai dari"
+  },
+  "about": {
+    "title": "Tentang Desa Dawuhan & Poktan Marsudi Among Tani",
+    "subtitle": "Dedikasi petani lokal dalam mengolah tanah persawahan beririgasi teknis Desa Dawuhan, Kecamatan Banyumas melalui sistem digital terpadu RuangTani.",
+    "history": "Asal-Usul Nama Dawuhan & Makna Kearifan Lokal",
+    "mapTitle": "Blok Hamparan Pertanian",
+    "mapSubtitle": "Klik pada peta blok di bawah untuk melihat detail ketua blok dan daftar petak lahan organik."
+  },
+  "program": {
+    "title": "Program: Hasil Panen & Penjualan",
+    "subtitle": "Laporan berkala hasil panen gabah & palawija, status budidaya (Organik, Konversi, Non-Organik), dan 3 siklus Masa Tanam lumbung kelompok tani.",
+    "selectPeriod": "Pilih Periode",
+    "totalHarvest": "Total Panen",
+    "totalDistributed": "Total Terdistribusi",
+    "finalStock": "Stok Akhir Lumbung",
+    "activeFarmers": "Petani Aktif",
+    "tableTitle": "Detail Transaksi Panen",
+    "downloadPdf": "Unduh Laporan (PDF)",
+    "noData": "Tidak ada data panen pada periode ini."
+  },
+  "catalog": {
+    "title": "Katalog Produk Lumbung Desa",
+    "subtitle": "Produk pertanian berkualitas langsung dari lahan Kelompok Tani Marsudi Among Tani Desa Dawuhan. Pesan mudah via WhatsApp.",
+    "price": "Harga Satuan Lumbung",
+    "stock": "Stok",
+    "packaging": "Pilihan Kemasan",
+    "orderVia": "Pesan via WhatsApp"
+  }
+}
