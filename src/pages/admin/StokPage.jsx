@@ -12,18 +12,25 @@ import {
   Trash2, 
   X,
   Sparkles,
-  Sprout
+  Sprout,
+  CheckCircle2,
+  Clock
 } from 'lucide-react';
 
 export const StokPage = () => {
   const { 
     currentStocks, 
     harvests, 
-    sales, 
-    addSale, 
+    sales,
+    products,
+    addSale,
+    updateSaleStatus,
     deleteSale, 
     resetToDefault 
   } = useApp();
+
+  // Filter status pembayaran
+  const [statusFilter, setStatusFilter] = useState('Semua');
 
   // State for Simulasi Penjualan Modal
   const [modalOpen, setModalOpen] = useState(false);
@@ -32,7 +39,8 @@ export const StokPage = () => {
     jumlahKg: '',
     pembeli: 'Koperasi Tani Tri Mulya',
     hargaPerKg: '14500',
-    tanggal: new Date().toISOString().split('T')[0]
+    tanggal: new Date().toISOString().split('T')[0],
+    status: 'Lunas'
   });
 
   // Calculate totals per commodity
@@ -59,8 +67,12 @@ export const StokPage = () => {
     const k = e.target.value;
     let defaultPrice = '14500';
     if (k === 'Jagung') defaultPrice = '6200';
-    if (k === 'Kedelai') defaultPrice = '12800';
-    if (k === 'Kacang Hijau') defaultPrice = '18500';
+    else if (k === 'Kedelai') defaultPrice = '12800';
+    else if (k === 'Kacang Hijau') defaultPrice = '18500';
+    else {
+      const matched = (products || []).find(p => p.nama === k || p.komoditasKey === k);
+      if (matched) defaultPrice = String(matched.harga || 10000);
+    }
 
     setSaleForm(prev => ({
       ...prev,
@@ -69,18 +81,26 @@ export const StokPage = () => {
     }));
   };
 
+  const getAvailableStock = (komoditas) => {
+    if (currentStocks[komoditas] !== undefined) {
+      return currentStocks[komoditas] || 0;
+    }
+    const customProd = (products || []).find(p => !p.isFlagship && p.nama === komoditas);
+    return customProd ? customProd.stok : 0;
+  };
+
   const handleSaleSubmit = (e) => {
     e.preventDefault();
     const kg = Number(saleForm.jumlahKg);
-    const available = currentStocks[saleForm.komoditas] || 0;
+    const available = getAvailableStock(saleForm.komoditas);
 
     if (!kg || kg <= 0) {
-      alert('Masukkan jumlah kg yang valid!');
+      alert('Masukkan jumlah yang valid!');
       return;
     }
 
     if (kg > available) {
-      alert(`Stok ${saleForm.komoditas} saat ini hanya tersisa ${available} kg. Jumlah penjualan melebihi stok lumbung!`);
+      alert(`Stok ${saleForm.komoditas} saat ini hanya tersisa ${available}. Jumlah penjualan melebihi stok lumbung!`);
       return;
     }
 
@@ -91,9 +111,22 @@ export const StokPage = () => {
       jumlahKg: '',
       pembeli: 'Koperasi Tani Tri Mulya',
       hargaPerKg: '14500',
-      tanggal: new Date().toISOString().split('T')[0]
+      tanggal: new Date().toISOString().split('T')[0],
+      status: 'Lunas'
     });
   };
+
+  // Rekapan status pembayaran
+  const lunasSales = sales.filter(s => (s.status || 'Lunas') === 'Lunas');
+  const belumLunasSales = sales.filter(s => s.status === 'Belum Lunas');
+  const totalNilaiLunas = lunasSales.reduce((sum, s) => sum + (Number(s.totalNilai) || 0), 0);
+  const totalNilaiBelumLunas = belumLunasSales.reduce((sum, s) => sum + (Number(s.totalNilai) || 0), 0);
+
+  const filteredSales = sales.filter(s => {
+    const currentStatus = s.status || 'Lunas';
+    if (statusFilter === 'Semua') return true;
+    return currentStatus === statusFilter;
+  });
 
   const totalAllStocks = 
     (currentStocks.Padi || 0) + 
@@ -316,20 +349,73 @@ export const StokPage = () => {
         </div>
       </div>
 
+      {/* Rekapan Status Pembayaran */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div className="p-3 bg-emerald-100 text-emerald-700 rounded-xl">
+              <CheckCircle2 className="w-6 h-6" />
+            </div>
+            <div>
+              <p className="text-xs font-poppins font-bold uppercase tracking-wider text-emerald-800">
+                Pembayaran Lunas
+              </p>
+              <p className="text-xl font-poppins font-bold text-emerald-950 mt-0.5">
+                {formatRupiah(totalNilaiLunas)}
+              </p>
+            </div>
+          </div>
+          <span className="px-3 py-1 rounded-full bg-white text-emerald-800 border border-emerald-200 text-xs font-bold">
+            {lunasSales.length} transaksi
+          </span>
+        </div>
+
+        <div className="bg-amber-50 border border-amber-200 rounded-2xl p-5 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div className="p-3 bg-amber-100 text-amber-700 rounded-xl">
+              <Clock className="w-6 h-6" />
+            </div>
+            <div>
+              <p className="text-xs font-poppins font-bold uppercase tracking-wider text-amber-800">
+                Belum Lunas (Piutang)
+              </p>
+              <p className="text-xl font-poppins font-bold text-amber-950 mt-0.5">
+                {formatRupiah(totalNilaiBelumLunas)}
+              </p>
+            </div>
+          </div>
+          <span className="px-3 py-1 rounded-full bg-white text-amber-800 border border-amber-200 text-xs font-bold">
+            {belumLunasSales.length} transaksi
+          </span>
+        </div>
+      </div>
+
       {/* Sales / Distribution History Table */}
       <div className="bg-white rounded-2xl border border-gray-200/80 shadow-xs p-6 space-y-4">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h3 className="font-serif font-bold text-xl text-[#1c4234]">
               Riwayat Distribusi / Penjualan Lumbung
             </h3>
             <p className="text-xs text-gray-600 font-manrope">
-              Catatan penyaluran gabah dan palawija kepada pembeli, koperasi, dan pengrajin pangan.
+              Catatan penyaluran produk &amp; rekapan status pembayaran. Klik status untuk mengubah Lunas / Belum Lunas.
             </p>
           </div>
-          <span className="text-xs font-semibold text-gray-500 font-manrope">
-            {sales.length} transaksi tercatat
-          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            {['Semua', 'Lunas', 'Belum Lunas'].map((tab) => (
+              <button
+                key={tab}
+                onClick={() => setStatusFilter(tab)}
+                className={`px-3 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer ${
+                  statusFilter === tab
+                    ? 'bg-[#1c4234] text-white shadow-xs'
+                    : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                }`}
+              >
+                {tab}
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="overflow-x-auto">
@@ -343,18 +429,22 @@ export const StokPage = () => {
                 <th className="py-3 px-4 text-right">Volume (Kg)</th>
                 <th className="py-3 px-4 text-right">Harga / Kg</th>
                 <th className="py-3 px-4 text-right">Total Nilai</th>
+                <th className="py-3 px-4 text-center">Status Pembayaran</th>
                 <th className="py-3 px-4 text-center">Aksi</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100">
-              {sales.length === 0 ? (
+              {filteredSales.length === 0 ? (
                 <tr>
-                  <td colSpan="8" className="py-8 text-center text-gray-500">
-                    Belum ada riwayat distribusi penjualan.
+                  <td colSpan="9" className="py-8 text-center text-gray-500">
+                    Belum ada riwayat distribusi penjualan untuk filter "{statusFilter}".
                   </td>
                 </tr>
               ) : (
-                sales.map((s, idx) => (
+                filteredSales.map((s, idx) => {
+                  const statusBayar = s.status || 'Lunas';
+                  const isLunas = statusBayar === 'Lunas';
+                  return (
                   <tr key={s.id} className="hover:bg-gray-50/60 transition-colors">
                     <td className="py-3 px-4">
                       <span className="font-semibold text-gray-900">#{idx + 1}</span>
@@ -380,6 +470,20 @@ export const StokPage = () => {
                     </td>
                     <td className="py-3 px-4 text-center">
                       <button
+                        onClick={() => updateSaleStatus(s.id, isLunas ? 'Belum Lunas' : 'Lunas')}
+                        title="Klik untuk mengubah status pembayaran"
+                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold border transition-colors cursor-pointer ${
+                          isLunas
+                            ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
+                            : 'bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-100'
+                        }`}
+                      >
+                        {isLunas ? <CheckCircle2 className="w-3.5 h-3.5" /> : <Clock className="w-3.5 h-3.5" />}
+                        {statusBayar}
+                      </button>
+                    </td>
+                    <td className="py-3 px-4 text-center">
+                      <button
                         onClick={() => deleteSale(s.id)}
                         className="p-1 rounded-lg text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
                         title="Hapus Transaksi Penjualan"
@@ -388,7 +492,8 @@ export const StokPage = () => {
                       </button>
                     </td>
                   </tr>
-                ))
+                  );
+                })
               )}
             </tbody>
           </table>
@@ -415,9 +520,9 @@ export const StokPage = () => {
 
             <form onSubmit={handleSaleSubmit} className="p-6 space-y-4">
               
-              {/* Komoditas */}
+              {/* Komoditas / Produk */}
               <div className="space-y-1">
-                <label className="text-xs font-poppins font-bold uppercase text-gray-700">Pilih Komoditas</label>
+                <label className="text-xs font-poppins font-bold uppercase text-gray-700">Pilih Komoditas / Produk</label>
                 <select
                   value={saleForm.komoditas}
                   onChange={handleCommodityChange}
@@ -427,20 +532,25 @@ export const StokPage = () => {
                   <option value="Jagung">Jagung (Pipil Kering Hibrida) - Stok: {currentStocks.Jagung || 0} kg</option>
                   <option value="Kedelai">Kedelai (Kuning Anjasmoro) - Stok: {currentStocks.Kedelai || 0} kg</option>
                   <option value="Kacang Hijau">Kacang Hijau (Vima Unggul) - Stok: {currentStocks['Kacang Hijau'] || 0} kg</option>
+                  {(products || []).filter(p => !p.isFlagship).map(p => (
+                    <option key={p.id} value={p.nama}>
+                      {p.nama} - Stok: {p.stok} {p.satuan || 'kg'}
+                    </option>
+                  ))}
                 </select>
               </div>
 
               {/* Jumlah Kg */}
               <div className="space-y-1">
-                <label className="text-xs font-poppins font-bold uppercase text-gray-700">Volume Penjualan (Kg)</label>
+                <label className="text-xs font-poppins font-bold uppercase text-gray-700">Volume Penjualan (Kg / Satuan)</label>
                 <input
                   type="number"
                   required
                   min="1"
-                  max={currentStocks[saleForm.komoditas] || 0}
+                  max={getAvailableStock(saleForm.komoditas)}
                   value={saleForm.jumlahKg}
                   onChange={(e) => setSaleForm(prev => ({ ...prev, jumlahKg: e.target.value }))}
-                  placeholder={`Maksimal ${currentStocks[saleForm.komoditas] || 0} kg`}
+                  placeholder={`Maksimal ${getAvailableStock(saleForm.komoditas)}`}
                   className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm font-bold text-[#1c4234] focus:ring-2 focus:ring-[#1c4234] focus:outline-hidden"
                 />
               </div>
@@ -472,16 +582,29 @@ export const StokPage = () => {
                 />
               </div>
 
-              {/* Tanggal */}
-              <div className="space-y-1">
-                <label className="text-xs font-poppins font-bold uppercase text-gray-700">Tanggal Distribusi</label>
-                <input
-                  type="date"
-                  required
-                  value={saleForm.tanggal}
-                  onChange={(e) => setSaleForm(prev => ({ ...prev, tanggal: e.target.value }))}
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-[#1c4234] focus:outline-hidden"
-                />
+              {/* Tanggal & Status Pembayaran */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="space-y-1">
+                  <label className="text-xs font-poppins font-bold uppercase text-gray-700">Tanggal Distribusi</label>
+                  <input
+                    type="date"
+                    required
+                    value={saleForm.tanggal}
+                    onChange={(e) => setSaleForm(prev => ({ ...prev, tanggal: e.target.value }))}
+                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-[#1c4234] focus:outline-hidden"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <label className="text-xs font-poppins font-bold uppercase text-gray-700">Status Pembayaran</label>
+                  <select
+                    value={saleForm.status}
+                    onChange={(e) => setSaleForm(prev => ({ ...prev, status: e.target.value }))}
+                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm font-semibold focus:ring-2 focus:ring-[#1c4234] focus:outline-hidden cursor-pointer"
+                  >
+                    <option value="Lunas">Lunas</option>
+                    <option value="Belum Lunas">Belum Lunas</option>
+                  </select>
+                </div>
               </div>
 
               {/* Actions */}

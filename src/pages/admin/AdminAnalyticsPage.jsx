@@ -1,17 +1,28 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useApp } from '../../context/AppContext';
 import {
     LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, Legend, ResponsiveContainer,
     BarChart, Bar
 } from 'recharts';
-import { TrendingUp, FileDown, AlertTriangle, Info, Lightbulb } from 'lucide-react';
+import { TrendingUp, FileDown, AlertTriangle, Info, Lightbulb, Sparkles, Bot, Sliders } from 'lucide-react';
+import { generateAiForecastAndInsights } from '../../utils/aiEngine';
 
 // === TRIK IMPORT VITE YANG PALING STABIL ===
 import * as jspdfModule from 'jspdf';
 import 'jspdf-autotable'; 
 
 export const AdminAnalyticsPage = () => {
-    const { desaInfo } = useApp(); // harvests tidak dipakai lagi di PDF, tapi biarkan jika butuh di tempat lain
+    const { desaInfo, harvests, sales, products, allProducts, bloks } = useApp();
+    const [demandDelta, setDemandDelta] = useState(15);
+
+    const aiInsights = useMemo(() => {
+        return generateAiForecastAndInsights({
+            harvests,
+            sales,
+            products: products || allProducts || [],
+            bloks
+        });
+    }, [harvests, sales, products, allProducts, bloks]);
     
     const [forecastData, setForecastData] = useState({ riwayat: [], forecast: [], evaluasi: {} });
     const [risikoData, setRisikoData] = useState({ petani: [] });
@@ -260,6 +271,91 @@ export const AdminAnalyticsPage = () => {
                             </ul>
                         </div>
                     </div>
+                </div>
+            </div>
+
+            {/* BAGIAN 3: AI DECISION SUPPORT & SIMULASI PREDIKSI */}
+            <div className="bg-white p-6 rounded-xl shadow-sm border border-emerald-200">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                            <Bot className="w-6 h-6" />
+                        </div>
+                        <div>
+                            <h2 className="text-lg font-bold text-gray-800 flex items-center gap-2">
+                                AI Decision Support &amp; Simulasi Prediksi
+                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">
+                                    <Sparkles className="w-3 h-3" /> Real-time AI
+                                </span>
+                            </h2>
+                            <p className="text-sm text-gray-500">
+                                Analisis otomatis data panen, stok katalog, dan simulasi skenario permintaan pasar
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                {/* Simulasi What-If */}
+                <div className="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4 mb-6">
+                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div className="flex-1">
+                            <label className="text-sm font-semibold text-emerald-900 flex items-center gap-2 mb-1">
+                                <Sliders className="w-4 h-4" />
+                                Simulasi Perubahan Permintaan Pasar: <span className="text-emerald-700">{demandDelta > 0 ? `+${demandDelta}%` : `${demandDelta}%`}</span>
+                            </label>
+                            <input
+                                type="range"
+                                min="-20"
+                                max="50"
+                                step="5"
+                                value={demandDelta}
+                                onChange={(e) => setDemandDelta(Number(e.target.value))}
+                                className="w-full accent-emerald-600 cursor-pointer"
+                            />
+                            <div className="flex justify-between text-xs text-emerald-700 mt-1">
+                                <span>-20% (Lesu)</span>
+                                <span>0% (Normal)</span>
+                                <span>+50% (Lonjakan)</span>
+                            </div>
+                        </div>
+                        <div className="bg-white rounded-lg p-3.5 border border-emerald-200 min-w-[240px]">
+                            <p className="text-xs text-gray-500 mb-1">Proyeksi Kebutuhan Panen Bulan Depan</p>
+                            <p className="text-2xl font-bold text-emerald-700">
+                                {Math.round(aiInsights.harvestPrediction.nextValue * (1 + demandDelta / 100)).toLocaleString('id-ID')} kg
+                            </p>
+                            <p className="text-xs text-gray-500 mt-1">
+                                Baseline AI: {aiInsights.harvestPrediction.nextValue.toLocaleString('id-ID')} kg (Tren: <strong className="capitalize">{aiInsights.harvestPrediction.trend}</strong>)
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                {/* Rekomendasi Keputusan Otomatis */}
+                <h3 className="text-sm font-bold text-gray-700 mb-3 flex items-center gap-2">
+                    <Lightbulb className="w-4 h-4 text-amber-500" />
+                    Rekomendasi Keputusan Otomatis
+                </h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {aiInsights.recommendations.map((rec) => (
+                        <div
+                            key={rec.id}
+                            className={`p-4 rounded-xl border ${
+                                rec.type === 'warning'
+                                    ? 'bg-amber-50 border-amber-200'
+                                    : rec.type === 'opportunity'
+                                    ? 'bg-blue-50 border-blue-200'
+                                    : 'bg-slate-50 border-slate-200'
+                            }`}
+                        >
+                            <div className="flex items-center justify-between gap-2 mb-1.5">
+                                <h4 className="font-bold text-sm text-gray-800">{rec.title}</h4>
+                                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white border border-gray-200 text-gray-700 shrink-0">
+                                    {rec.actionLabel}
+                                </span>
+                            </div>
+                            <p className="text-xs text-gray-600 leading-relaxed">{rec.detail}</p>
+                        </div>
+                    ))}
                 </div>
             </div>
         </div>

@@ -29,15 +29,18 @@ export const KatalogPage = () => {
               {/* Bagian Gambar */}
               <div className="relative h-64 overflow-hidden bg-gray-50">
                 <img
-                  src={product.gambar}
+                  src={product.gambar || '/beras-organik.jpeg'}
                   alt={product.nama}
+                  onError={(e) => {
+                    e.currentTarget.src = '/beras-organik.jpeg';
+                  }}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold text-[#1c4234] shadow-sm">
                   {product.kategori}
                 </div>
                 <div className="absolute top-4 right-4 bg-[#1c4234]/90 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold text-white shadow-sm">
-                  Stok: {product.stok} kg
+                  Stok: {product.stok} {product.satuan || 'kg'}
                 </div>
               </div>
 
@@ -81,7 +84,7 @@ export const KatalogPage = () => {
                 <div className="pt-4 border-t border-gray-100 mb-5">
                   <p className="text-xs text-gray-500 mb-1">Harga Satuan Lumbung</p>
                   <div className="text-3xl font-poppins font-bold text-[#1c4234]">
-                    Rp {product.harga.toLocaleString('id-ID')} <span className="text-sm font-normal text-gray-500">/ kg</span>
+                    Rp {product.harga.toLocaleString('id-ID')} <span className="text-sm font-normal text-gray-500">/ {product.satuan || 'kg'}</span>
                   </div>
                 </div>
 

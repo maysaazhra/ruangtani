@@ -4,6 +4,7 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { AdminSidebar } from './components/AdminSidebar';
 import { Toast } from './components/Toast';
+import { AiAssistantWidget } from './components/AiAssistantWidget';
 
 // Public Pages
 import { HomePage } from './pages/public/HomePage';
@@ -21,6 +22,7 @@ import { LaporanPage } from './pages/admin/LaporanPage';
 // IMPORT HALAMAN BARU UNTUK SAINS DATA
 import { AdminAnalyticsPage } from './pages/admin/AdminAnalyticsPage';
 import { KelolaBlokPage } from './pages/admin/KelolaBlokPage';
+import { KelolaProdukPage } from './pages/admin/KelolaProdukPage';
 
 const AppContent = () => {
   const { currentView, isAdmin } = useApp();
@@ -49,6 +51,7 @@ const AppContent = () => {
             {currentView === 'admin-input-panen' && <InputPanenPage />}
             {currentView === 'admin-riwayat' && <RiwayatPanenPage />}
             {currentView === 'admin-stok' && <StokPage />}
+            {currentView === 'admin-kelola-produk' && <KelolaProdukPage />}
             {currentView === 'admin-kelola-blok' && <KelolaBlokPage />}
             {currentView === 'admin-laporan' && <LaporanPage />}
 
@@ -59,6 +62,7 @@ const AppContent = () => {
         </div>
 
         <Toast />
+        <AiAssistantWidget />
       </div>
     );
   }
@@ -78,6 +82,7 @@ const AppContent = () => {
 
       <Footer />
       <Toast />
+      <AiAssistantWidget />
     </div>
   );
 };

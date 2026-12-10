@@ -49,6 +49,11 @@ export const AppProvider = ({ children }) => {
     return saved ? JSON.parse(saved) : INITIAL_BLOKS;
   });
 
+  const [customProducts, setCustomProducts] = useState(() => {
+    const saved = localStorage.getItem('ruangtani_custom_products');
+    return saved ? JSON.parse(saved) : [];
+  });
+
   // Selected filter period
   const [selectedPeriod, setSelectedPeriod] = useState({
     month: '10',
@@ -101,6 +106,10 @@ export const AppProvider = ({ children }) => {
   useEffect(() => {
     localStorage.setItem('ruangtani_bloks', JSON.stringify(bloks));
   }, [bloks]);
+
+  useEffect(() => {
+    localStorage.setItem('ruangtani_custom_products', JSON.stringify(customProducts));
+  }, [customProducts]);
 
   // Auth Handlers
   const login = (username, password) => {
@@ -169,13 +178,27 @@ export const AppProvider = ({ children }) => {
     return stockMap;
   }, [harvests, sales]);
 
-  // Reactive Products
+  // Reactive Products (4 Produk Unggulan + Produk Tambahan Admin)
   const reactiveProducts = useMemo(() => {
-    return INITIAL_PRODUCTS.map(prod => ({
+    const flagship = INITIAL_PRODUCTS.map(prod => ({
       ...prod,
+      isFlagship: true,
       stok: Math.max(0, currentStocks[prod.komoditasKey] || 0)
     }));
-  }, [currentStocks]);
+
+    const additional = customProducts.map(prod => {
+      const sold = sales
+        .filter(s => s.komoditas === prod.nama)
+        .reduce((sum, s) => sum + (Number(s.jumlahKg) || 0), 0);
+      return {
+        ...prod,
+        isFlagship: false,
+        stok: Math.max(0, (Number(prod.stokAwal) || 0) - sold)
+      };
+    });
+
+    return [...flagship, ...additional];
+  }, [currentStocks, customProducts, sales]);
 
   // Add Harvest Action
   const addHarvest = (data, options = { keepOpen: false }) => {
@@ -254,11 +277,17 @@ export const AppProvider = ({ children }) => {
       pembeli: saleData.pembeli || 'Pembeli Umum',
       hargaPerKg: Number(saleData.hargaPerKg) || 10000,
       totalNilai: (Number(saleData.jumlahKg) || 0) * (Number(saleData.hargaPerKg) || 10000),
-      status: 'Lunas'
+      status: saleData.status || 'Lunas'
     };
 
     setSales(prev => [newSale, ...prev]);
-    showToast(`Penyaluran/Penjualan ${newSale.jumlahKg} kg ${newSale.komoditas} berhasil dicatat!`, 'success');
+    showToast(`Penyaluran/Penjualan ${newSale.jumlahKg} kg ${newSale.komoditas} (${newSale.status}) berhasil dicatat!`, 'success');
+  };
+
+  // Update Sale Payment Status
+  const updateSaleStatus = (id, newStatus) => {
+    setSales(prev => prev.map(s => (s.id === id ? { ...s, status: newStatus } : s)));
+    showToast(`Status pembayaran diperbarui menjadi "${newStatus}"`, 'success');
   };
 
   // Delete Sale
@@ -294,16 +323,50 @@ export const AppProvider = ({ children }) => {
     showToast('Blok hamparan berhasil dihapus', 'info');
   };
 
+  // Add Custom Product (di luar 4 produk unggulan)
+  const addProduct = (productData) => {
+    const newProduct = {
+      id: `prod-${Date.now()}`,
+      nama: productData.nama,
+      kategori: productData.kategori || 'Produk Tambahan',
+      komoditasKey: productData.nama,
+      harga: Number(productData.harga) || 0,
+      satuan: productData.satuan || 'kg',
+      stokAwal: Number(productData.stokAwal) || 0,
+      deskripsi: productData.deskripsi || '',
+      gambar: productData.gambar || '/beras-organik.jpeg',
+      keunggulan: Array.isArray(productData.keunggulan) ? productData.keunggulan : [],
+      kemasanTersedia: Array.isArray(productData.kemasanTersedia) ? productData.kemasanTersedia : [],
+      isFlagship: false
+    };
+    setCustomProducts(prev => [...prev, newProduct]);
+    showToast(`Produk "${newProduct.nama}" berhasil ditambahkan ke katalog!`, 'success');
+  };
+
+  // Update Custom Product
+  const updateProduct = (id, updatedData) => {
+    setCustomProducts(prev => prev.map(item => (item.id === id ? { ...item, ...updatedData } : item)));
+    showToast(`Produk "${updatedData.nama || ''}" berhasil diperbarui!`, 'success');
+  };
+
+  // Delete Custom Product
+  const deleteProduct = (id) => {
+    setCustomProducts(prev => prev.filter(item => item.id !== id));
+    showToast('Produk tambahan berhasil dihapus', 'info');
+  };
+
   // Reset to Default Data
   const resetToDefault = () => {
     setHarvests(INITIAL_HARVESTS);
     setSales(INITIAL_SALES);
     setFarmers(INITIAL_FARMERS);
     setBloks(INITIAL_BLOKS);
+    setCustomProducts([]);
     localStorage.removeItem('ruangtani_harvests');
     localStorage.removeItem('ruangtani_sales');
     localStorage.removeItem('ruangtani_farmers');
     localStorage.removeItem('ruangtani_bloks');
+    localStorage.removeItem('ruangtani_custom_products');
     showToast('Semua data berhasil di-reset kembali ke data default resmi Dawuhan', 'info');
   };
 
@@ -402,6 +465,7 @@ export const AppProvider = ({ children }) => {
         sales,
         farmers,
         bloks,
+        customProducts,
         products: reactiveProducts,
         currentStocks,
         desaInfo: DESA_DAWUHAN_INFO,
@@ -413,10 +477,14 @@ export const AppProvider = ({ children }) => {
         updateHarvest,
         deleteHarvest,
         addSale,
+        updateSaleStatus,
         deleteSale,
         addBlok,
         updateBlok,
         deleteBlok,
+        addProduct,
+        updateProduct,
+        deleteProduct,
         resetToDefault,
         getSummaryForPeriod,
         todayStats
