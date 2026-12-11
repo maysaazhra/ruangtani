@@ -33,7 +33,21 @@
     "subtitle": "Dedikasi petani lokal dalam mengolah tanah persawahan beririgasi teknis Desa Dawuhan, Kecamatan Banyumas melalui sistem digital terpadu RuangTani.",
     "history": "Asal-Usul Nama Dawuhan & Makna Kearifan Lokal",
     "mapTitle": "Blok Hamparan Pertanian",
-    "mapSubtitle": "Klik pada peta blok di bawah untuk melihat detail ketua blok dan daftar petak lahan organik."
+    "mapSubtitle": "Klik pada peta blok di bawah untuk melihat detail ketua blok dan daftar petak lahan organik.",
+    "profileTitle": "Profil Desa Dawuhan",
+    "profileDesc": "Potensi geografis & lahan",
+    "historyTitle": "Sejarah Kelompok Tani",
+    "historyDesc": "Visi misi & kepengurusan",
+    "profileContent": "Desa Dawuhan berada sekitar 5 km di sebelah barat alun-alun Kota Banyumas. Terletak di wilayah Kecamatan Banyumas, Kabupaten Banyumas, Jawa Tengah. Nama Dawuhan berasal dari kata 'dawuhan' dalam bahasa Sunda yang berarti tempat mengatur aliran air ke sawah dan ladang (irigasi pertanian), yang berkembang menjadi 'Dawuhan' seiring bercampurnya budaya luhur Jawa dan Sunda di daerah ini.\n\nDipimpin oleh Kepala Desa Bapak Ruswanto, Desa Dawuhan merupakan kawasan agraris subur sekaligus lumbung pangan dan desa wisata budaya-religi terkemuka. Lahan persawahan Dawuhan dialiri sistem irigasi teknis dari Bendung Gombyang, Bendung Krikil, dan Bendung Dukuh, menghasilkan komoditas tanaman pangan berkelas: Padi sawah organik Ciherang & Mentik Wangi, Jagung hibrida, Kedelai Anjasmoro, dan Kacang Hijau Vima unggul.",
+    "historyContent": "Kelompok Tani Marsudi Among Tani didirikan pada tahun 2010 oleh para petani di Desa Dawuhan. Berawal dari kesadaran akan pentingnya pengelolaan pertanian yang modern dan berkelanjutan, kelompok ini terus berkembang. Kini, kelompok tani ini menaungi lebih dari 48 petani dengan luas lahan binaan mencapai 42.5 hektar, terbagi dalam beberapa blok hamparan seperti Krikil, Jembangan, Wungu, dan Blimbing.",
+    "vision": "Visi",
+    "visionDesc": "Menjadi kelompok tani percontohan yang mandiri, modern, dan sejahtera melalui pertanian berkelanjutan.",
+    "mission": "Misi",
+    "missionList": [
+      "Meningkatkan produksi dan kualitas hasil panen.",
+      "Menerapkan teknologi tepat guna dan digitalisasi.",
+      "Memperluas jaringan pemasaran hasil pertanian."
+    ]
   },
   "program": {
     "title": "Program: Hasil Panen & Penjualan",
@@ -78,10 +92,79 @@
     "totalStock": "Total Stok Lumbung",
     "registeredFarmers": "Petani Terdaftar",
     "noHarvestToday": "Belum ada input panen hari ini",
+    "harvestToday": "Panen hari ini tercatat",
     "stockDesc": "Padi, Jagung, Kedelai, & Kacang Hijau",
     "farmerDesc": "6 Blok Sawah Desa Dawuhan",
+    "farmersUnit": "petani",
     "commodityStock": "Ketersediaan Stok Komoditas Lumbung",
     "commodityStockDesc": "Otomatis bertambah saat ada input panen & berkurang saat ada penjualan",
-    "manageDetail": "Kelola Rinci"
+    "manageDetail": "Kelola Rinci",
+    "form": {
+      "title": "Form Input Panen",
+      "subtitle": "Catat setoran panen petani ke lumbung.",
+      "farmerName": "Nama Petani",
+      "commodity": "Komoditas",
+      "amount": "Jumlah (kg)",
+      "date": "Tanggal Panen",
+      "management": "Pengelolaan",
+      "organic": "Organik",
+      "conversion": "Konversi",
+      "nonOrganic": "Non-Organik",
+      "season": "Masa Tanam",
+      "notes": "Catatan",
+      "save": "Simpan Data",
+      "saveAndNew": "Simpan & Input Lagi",
+      "selectFarmer": "Pilih Petani",
+      "selectCommodity": "Pilih Komoditas"
+    },
+    "historyTable": {
+      "title": "Riwayat Panen",
+      "subtitle": "Daftar semua catatan panen.",
+      "date": "Tanggal",
+      "farmer": "Petani",
+      "commodity": "Komoditas",
+      "amount": "Jumlah",
+      "action": "Aksi",
+      "edit": "Edit",
+      "delete": "Hapus",
+      "search": "Cari...",
+      "filter": "Filter"
+    },
+    "stockPage": {
+      "title": "Stok Gabah & Penjualan",
+      "subtitle": "Pantau stok dan catat penjualan.",
+      "currentStock": "Stok Saat Ini",
+      "sell": "Catat Penjualan",
+      "totalIn": "Total Masuk",
+      "totalOut": "Total Keluar",
+      "sellForm": "Form Penjualan",
+      "buyer": "Nama Pembeli",
+      "price": "Harga Satuan",
+      "saveSale": "Simpan Penjualan"
+    },
+    "reportPage": {
+      "title": "Laporan & Ekspor",
+      "subtitle": "Buat laporan bulanan.",
+      "period": "Periode",
+      "download": "Unduh Laporan"
+    },
+    "analyticsPage": {
+      "title": "Analitik & Laporan",
+      "subtitle": "Analisis data dan prediksi AI.",
+      "prediction": "Prediksi Panen",
+      "risk": "Risiko Petani",
+      "aiSupport": "AI Decision Support",
+      "simulate": "Simulasi Permintaan",
+      "recommendation": "Rekomendasi"
+    }
+  },
+  "footer": {
+    "about": "Tentang RuangTani",
+    "aboutDesc": "Platform digital Kelompok Tani Marsudi Among Tani untuk transparansi dan pemasaran hasil panen.",
+    "quickLinks": "Tautan Cepat",
+    "contact": "Kontak Kami",
+    "address": "Alamat Sekretariat",
+    "phone": "Telepon",
+    "rights": "Hak Cipta Dilindungi."
   }
 }

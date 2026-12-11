@@ -1,86 +1,44 @@
 import React from 'react';
-import { useApp } from '../context/AppContext';
-import {
-  Sprout,
-  MapPin,
-  Phone,
-  Mail
-} from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { Link } from 'lucide-react'; // Gunakan ikon jika perlu
 
 export const Footer = () => {
-  const { navigateTo, desaInfo } = useApp();
+  const { t } = useTranslation();
 
   return (
-    <footer className="bg-[#0a1f14] text-white pt-16 pb-8 border-t border-[#1c4234]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
-
-          {/* Kolom 1: Brand & Deskripsi */}
-          <div className="md:col-span-2 space-y-6">
-            <div className="flex items-center gap-3 cursor-pointer" onClick={() => navigateTo('home')}>
-              {/* LOGO DESA DITAMBAHKAN DI SINI */}
-              <div className="w-12 h-12 bg-white rounded-xl p-1 shadow-md">
-                <img
-                  src="/logo-desa.jpeg"
-                  alt="Logo Desa"
-                  className="w-full h-full object-contain rounded-lg"
-                />
-              </div>
-              <div>
-                <h2 className="font-bold text-2xl tracking-tight">RuangTani</h2>
-                <p className="text-sm text-gray-400">Desa Dawuhan</p>
-              </div>
-            </div>
-            <p className="text-gray-400 text-sm leading-relaxed max-w-md">
-              Sistem informasi terpadu untuk pencatatan setoran panen, pengelolaan stok lumbung gabah, dan transparansi distribusi hasil pertanian Kelompok Tani Marsudi Among Tani Desa Dawuhan.
-            </p>
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1c4234]/50 border border-[#2d6a4f] text-[#95d5b2] text-xs font-bold">
-              <span className="w-2 h-2 rounded-full bg-[#95d5b2]"></span>
-              Komunitas Tani & Lumbung Pangan Desa
-            </div>
-          </div>
-
-          {/* Kolom 2: Menu Navigasi */}
-          <div className="space-y-4">
-            <h3 className="text-[#c9a96e] font-bold text-sm uppercase tracking-wider">Menu Navigasi</h3>
-            <ul className="space-y-2 text-sm text-gray-400">
-              <li><button onClick={() => navigateTo('home')} className="hover:text-white transition-colors">Beranda</button></li>
-              <li><button onClick={() => navigateTo('tentang-desa')} className="hover:text-white transition-colors">Profil Desa</button></li>
-              <li><button onClick={() => navigateTo('program')} className="hover:text-white transition-colors">Program & Hasil Panen</button></li>
-              <li><button onClick={() => navigateTo('katalog')} className="hover:text-white transition-colors">Katalog Produk</button></li>
-            </ul>
-          </div>
-
-          {/* Kolom 3: Kontak & Sekretariat */}
-          <div className="space-y-4">
-            <h3 className="text-[#c9a96e] font-bold text-sm uppercase tracking-wider">Sekretariat & Hubungi Kami</h3>
-            <ul className="space-y-3 text-sm text-gray-400">
-              <li className="flex items-start gap-3">
-                <MapPin className="w-4 h-4 text-[#95d5b2] shrink-0 mt-0.5" />
-                <span>{desaInfo.alamatSekretariat}</span>
-              </li>
-              <li className="flex items-center gap-3">
-                <Phone className="w-4 h-4 text-[#95d5b2] shrink-0" />
-                {/* NOMOR WA PAK SUKIRNO / ADMIN DISESUAIKAN */}
-                <a href="https://wa.me/6281234567890" target="_blank" rel="noreferrer" className="hover:text-white transition-colors">
-                  +62 812-3456-7890 (Pak SUKIRNO)
-                </a>
-              </li>
-              <li className="flex items-center gap-3">
-                <Mail className="w-4 h-4 text-[#95d5b2] shrink-0" />
-                <a href="mailto:marsudiamongtani@gmail.com" className="hover:text-white transition-colors">
-                  marsudiamongtani@gmail.com
-                </a>
-              </li>
-            </ul>
-          </div>
-
+    <footer className="bg-[#1c4234] dark:bg-gray-950 text-white py-10 mt-12 transition-colors duration-300">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        {/* Kolom 1: Tentang */}
+        <div>
+          <h3 className="text-lg font-bold mb-3">{t('footer.about')}</h3>
+          <p className="text-sm text-gray-300 leading-relaxed">{t('footer.aboutDesc')}</p>
         </div>
 
-        {/* Copyright */}
-        <div className="pt-8 border-t border-[#1c4234] text-center text-xs text-gray-500">
-          <p>&copy; {new Date().getFullYear()} Kelompok Tani Marsudi Among Tani. Hak Cipta Dilindungi.</p>
+        {/* Kolom 2: Tautan Cepat */}
+        <div>
+          <h3 className="text-lg font-bold mb-3">{t('footer.quickLinks')}</h3>
+          <ul className="space-y-2 text-sm text-gray-300">
+            <li><a href="/" className="hover:text-[#95d5b2] transition-colors">{t('nav.home')}</a></li>
+            <li><a href="/tentang" className="hover:text-[#95d5b2] transition-colors">{t('nav.about')}</a></li>
+            <li><a href="/program" className="hover:text-[#95d5b2] transition-colors">{t('nav.program')}</a></li>
+            <li><a href="/katalog" className="hover:text-[#95d5b2] transition-colors">{t('nav.catalog')}</a></li>
+          </ul>
         </div>
+
+        {/* Kolom 3: Kontak */}
+        <div>
+          <h3 className="text-lg font-bold mb-3">{t('footer.contact')}</h3>
+          <ul className="space-y-2 text-sm text-gray-300">
+            <li>{t('footer.address')}: Balai Desa Dawuhan, Kec. Banyumas</li>
+            <li>{t('footer.phone')}: 0813-2738-7302</li>
+            <li>Email: info@ruangtani.desa.id</li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 pt-6 border-t border-green-800 text-center text-sm text-gray-400">
+        &copy; {new Date().getFullYear()} RuangTani Dawuhan. {t('footer.rights')}
       </div>
     </footer>
   );

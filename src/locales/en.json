@@ -33,7 +33,21 @@
     "subtitle": "Dedication of local farmers in cultivating irrigated rice fields in Dawuhan Village, Banyumas District through the integrated digital system RuangTani.",
     "history": "Origin of the Name Dawuhan & Local Wisdom",
     "mapTitle": "Agricultural Land Blocks",
-    "mapSubtitle": "Click on a block map below to see details of the block leader and organic land plots."
+    "mapSubtitle": "Click on a block map below to see details of the block leader and organic land plots.",
+    "profileTitle": "Dawuhan Village Profile",
+    "profileDesc": "Geographic & land potential",
+    "historyTitle": "Farmers Group History",
+    "historyDesc": "Vision, mission & management",
+    "profileContent": "Dawuhan Village is located about 5 km west of the Banyumas city square. It is located in the Banyumas District, Banyumas Regency, Central Java. The name Dawuhan comes from the word 'dawuhan' in the Sundanese language which means a place to regulate water flow to rice fields and fields (agricultural irrigation), which developed into 'Dawuhan' as the high culture of Java and Sunda mixed in this area.\n\nLed by Village Head Mr. Ruswanto, Dawuhan Village is a fertile agricultural area as well as a food barn and a leading cultural-religious tourism village. Dawuhan's rice fields are irrigated by a technical irrigation system from Gombyang Weir, Krikil Weir, and Dukuh Weir, producing classy food crops: Ciherang & Mentik Wangi organic rice, hybrid corn, Anjasmoro soybean, and superior Vima mung bean.",
+    "historyContent": "The Marsudi Among Tani Farmers Group was founded in 2010 by farmers in Dawuhan Village. Starting from the awareness of the importance of modern and sustainable agricultural management, this group continues to grow. Now, this farmer group houses more than 48 farmers with a fostered land area of 42.5 hectares, divided into several block areas such as Krikil, Jembangan, Wungu, and Blimbing.",
+    "vision": "Vision",
+    "visionDesc": "To become a model farmers group that is independent, modern, and prosperous through sustainable agriculture.",
+    "mission": "Mission",
+    "missionList": [
+      "Increase harvest production and quality.",
+      "Apply appropriate technology and digitalization.",
+      "Expand the marketing network for agricultural products."
+    ]
   },
   "program": {
     "title": "Program: Harvest & Sales",
@@ -78,10 +92,79 @@
     "totalStock": "Total Barn Stock",
     "registeredFarmers": "Registered Farmers",
     "noHarvestToday": "No harvest input today",
+    "harvestToday": "Harvest recorded today",
     "stockDesc": "Rice, Corn, Soybean, & Mung Bean",
     "farmerDesc": "6 Rice Field Blocks of Dawuhan Village",
+    "farmersUnit": "farmers",
     "commodityStock": "Commodity Barn Stock Availability",
     "commodityStockDesc": "Automatically increases on harvest input & decreases on sales",
-    "manageDetail": "Manage Details"
+    "manageDetail": "Manage Details",
+    "form": {
+      "title": "Harvest Input Form",
+      "subtitle": "Record farmer harvest submissions to the barn.",
+      "farmerName": "Farmer Name",
+      "commodity": "Commodity",
+      "amount": "Amount (kg)",
+      "date": "Harvest Date",
+      "management": "Management",
+      "organic": "Organic",
+      "conversion": "Conversion",
+      "nonOrganic": "Non-Organic",
+      "season": "Planting Season",
+      "notes": "Notes",
+      "save": "Save Data",
+      "saveAndNew": "Save & Input Again",
+      "selectFarmer": "Select Farmer",
+      "selectCommodity": "Select Commodity"
+    },
+    "historyTable": {
+      "title": "Harvest History",
+      "subtitle": "List of all harvest records.",
+      "date": "Date",
+      "farmer": "Farmer",
+      "commodity": "Commodity",
+      "amount": "Amount",
+      "action": "Action",
+      "edit": "Edit",
+      "delete": "Delete",
+      "search": "Search...",
+      "filter": "Filter"
+    },
+    "stockPage": {
+      "title": "Grain Stock & Sales",
+      "subtitle": "Monitor stock and record sales.",
+      "currentStock": "Current Stock",
+      "sell": "Record Sale",
+      "totalIn": "Total In",
+      "totalOut": "Total Out",
+      "sellForm": "Sales Form",
+      "buyer": "Buyer Name",
+      "price": "Unit Price",
+      "saveSale": "Save Sale"
+    },
+    "reportPage": {
+      "title": "Reports & Export",
+      "subtitle": "Generate monthly reports.",
+      "period": "Period",
+      "download": "Download Report"
+    },
+    "analyticsPage": {
+      "title": "Analytics & Reports",
+      "subtitle": "Data analysis and AI prediction.",
+      "prediction": "Harvest Prediction",
+      "risk": "Farmer Risk",
+      "aiSupport": "AI Decision Support",
+      "simulate": "Demand Simulation",
+      "recommendation": "Recommendation"
+    }
+  },
+  "footer": {
+    "about": "About RuangTani",
+    "aboutDesc": "Digital platform of Marsudi Among Tani Farmers Group for transparency and marketing of harvest yields.",
+    "quickLinks": "Quick Links",
+    "contact": "Contact Us",
+    "address": "Secretariat Address",
+    "phone": "Phone",
+    "rights": "All Rights Reserved."
   }
 }
