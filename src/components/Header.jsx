@@ -1,15 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Sun, Moon } from 'lucide-react';
-import { useApp } from '../context/AppContext'; // Sesuaikan path context Anda jika berbeda
+import { useApp } from '../context/AppContext'; // Sesuaikan path jika berbeda
 
 export const Header = () => {
   const { t, i18n } = useTranslation();
-  // Pastikan Anda mengambil fungsi navigateTo dari context agar tidak reload halaman
-  const { navigateTo } = useApp(); 
+  const { navigateTo } = useApp(); // Ambil fungsi navigasi dari context
   const [darkMode, setDarkMode] = useState(false);
 
-  // 1. Cek tema saat halaman pertama kali dimuat (agar tidak reset saat refresh)
+  // Cek tema saat halaman dimuat
   useEffect(() => {
     if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
       setDarkMode(true);
@@ -20,7 +19,7 @@ export const Header = () => {
     }
   }, []);
 
-  // 2. Fungsi ganti tema dengan penyimpanan localStorage
+  // Fungsi Ganti Tema
   const toggleTheme = () => {
     if (darkMode) {
       document.documentElement.classList.remove('dark');
@@ -33,7 +32,7 @@ export const Header = () => {
     }
   };
 
-  // 3. Fungsi ganti bahasa
+  // Fungsi Ganti Bahasa
   const changeLanguage = (lng) => {
     i18n.changeLanguage(lng);
   };
@@ -42,16 +41,22 @@ export const Header = () => {
     <header className="sticky top-0 z-50 bg-[#1c4234] dark:bg-gray-950 text-white p-4 flex justify-between items-center shadow-md transition-colors duration-300">
       {/* Logo & Nama */}
       <div className="flex items-center gap-2 cursor-pointer" onClick={() => navigateTo('home')}>
-        <img src="/Logo.jpeg" alt="Logo" className="w-10 h-10 rounded-full" />
+        {/* PASTIKAN FILE logo-desa.jpeg SUDAH DIPINDAHKAN KE FOLDER public */}
+        <img 
+          src="/logo-desa.jpeg" 
+          alt="Logo RuangTani" 
+          className="w-10 h-10 rounded-full object-cover bg-white" 
+          onError={(e) => { e.currentTarget.src = '/Logo.jpeg'; }} // Fallback jika gagal
+        />
         <span className="font-bold text-lg hidden md:block">RuangTani</span>
       </div>
 
       {/* Navigasi Utama */}
       <nav className="hidden md:flex gap-6 text-sm font-semibold">
-        <button onClick={() => navigateTo('home')} className="hover:text-yellow-400">{t('nav.home')}</button>
-        <button onClick={() => navigateTo('about')} className="hover:text-yellow-400">{t('nav.about')}</button>
-        <button onClick={() => navigateTo('program')} className="hover:text-yellow-400">{t('nav.program')}</button>
-        <button onClick={() => navigateTo('catalog')} className="hover:text-yellow-400">{t('nav.catalog')}</button>
+        <button onClick={() => navigateTo('home')} className="hover:text-yellow-400 transition-colors">{t('nav.home')}</button>
+        <button onClick={() => navigateTo('tentang-desa')} className="hover:text-yellow-400 transition-colors">{t('nav.about')}</button>
+        <button onClick={() => navigateTo('program')} className="hover:text-yellow-400 transition-colors">{t('nav.program')}</button>
+        <button onClick={() => navigateTo('katalog')} className="hover:text-yellow-400 transition-colors">{t('nav.catalog')}</button>
       </nav>
 
       {/* Kontrol Kanan: Bahasa & Tema */}

@@ -18,7 +18,6 @@ import {
 } from 'lucide-react';
 
 export const AdminSidebar = () => {
-  // Ambil adminRole dari context
   const { currentView, navigateTo, logout, adminRole } = useApp();
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -64,10 +63,10 @@ export const AdminSidebar = () => {
 
       {/* Sidebar Drawer */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 w-72 bg-[#0a1f14] text-white flex flex-col justify-between border-r border-white/10 shadow-2xl transition-transform duration-300 ease-in-out lg:translate-x-0 font-manrope ${mobileOpen ? 'translate-x-0' : '-translate-x-full'
+        className={`fixed inset-y-0 left-0 z-50 w-72 bg-[#0a1f14] dark:bg-black text-white flex flex-col justify-between border-r border-white/10 shadow-2xl transition-transform duration-300 ease-in-out lg:translate-x-0 font-manrope ${mobileOpen ? 'translate-x-0' : '-translate-x-full'
           }`}
       >
-        <div>
+        <div className="overflow-y-auto custom-scrollbar flex-grow">
           {/* Brand Header */}
           <div className="p-6 border-b border-white/10 bg-[#1c4234]/30">
             <div className="flex items-center gap-3">
@@ -84,7 +83,7 @@ export const AdminSidebar = () => {
             </div>
           </div>
 
-          {/* User info card (DINAMIS BERDASARKAN ROLE) */}
+          {/* User info card */}
           <div className="mx-4 my-4 p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-center gap-3">
             <div className="w-9 h-9 rounded-xl bg-[#1c4234] flex items-center justify-center text-[#95d5b2]">
               <UserCheck className="w-4 h-4" />
@@ -142,7 +141,7 @@ export const AdminSidebar = () => {
         </div>
 
         {/* Footer Actions */}
-        <div className="p-4 border-t border-white/10 space-y-2 bg-[#0a1f14]">
+        <div className="p-4 border-t border-white/10 space-y-3 bg-[#0a1f14] dark:bg-black">
           <button
             onClick={() => handleSelect('home')}
             className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-xs font-poppins font-semibold text-[#95d5b2] bg-white/5 hover:bg-white/10 hover:text-white transition-all border border-white/10 cursor-pointer"
